@@ -1,0 +1,324 @@
+@import "content.module.css";
+@import "kanban.module.css";
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #3b82f6;
+    --tertiary: #528be7;
+    --secondary: #6c757d;
+    --accent: #0f172a99;
+    --accent-secondary: #141e3699;
+    --background: #020617;
+    --text-color: #f8fafc;
+    --text-color-secondary: #64748B;
+    --danger: #ef4444;
+    --green: #09A881;
+    --blue: #2782F6;
+    --grey: #1e293b;
+    --dark-green: #064e3b0d;
+    --dark-blue: #1e3a8a0d;
+    --dark-grey: #0f172a33;
+
+    --bg-process-task: #3b82f614;
+    --b-process-task: var(--primary);
+
+    --h-full: 100%;
+    --h-fit: fit-content;
+
+    --fs-xs: 10px;
+    --fs-sm: 12px;
+    --fs-md: 16px;
+    --fs-lg: 20px;
+    --fs-xl: 24px;
+    --fs-xxl: 32px;
+    --fs-xxxl: 40px;
+
+    --fw-sm: 300;
+    --fw-md: 400;
+    --fw-lg: 500;
+    --fw-xl: 600;
+    --fw-bold: 700;
+    --fw-extrabold: 800;
+
+    --letter-spacing-sm: 1px;
+    --letter-spacing-md: 2px;
+    --letter-spacing-lg: 3px;
+    --letter-spacing-xl: 4px;
+    --letter-spacing-xxl: 5px;
+    --letter-spacing-xxxl: 6px;
+
+    --text-center: center;
+
+    --radius-sm: 5px;
+    --radius-md: 10px;
+    --radius-lg: 20px;
+    --radius-full: 100%;
+
+    --shadow-sm: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    --shadow-md: 4px 4px 8px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 6px 6px 12px rgba(0, 0, 0, 0.5);
+    --shadow-full: 100% rgba(0, 0, 0, 0.5);
+
+    --gradient-primary: linear-gradient(to right bottom, #09f0, #0005);
+    --gradient-secondary: linear-gradient(to right bottom, #09f0, #0005);
+    --gradient-tertiary: linear-gradient(to right bottom, #09f0, #0005);
+
+    --p-xs: 3px;
+    --p-sm: 5px;
+    --p-md: 10px;
+    --p-lg: 20px;
+    --p-xl: 30px;
+    --p-xxl: 40px;
+    --p-xxxl: 50px;
+
+    --m-sm: 5px;
+    --m-md: 10px;
+    --m-lg: 20px;
+    --m-xl: 30px;
+    --m-xxl: 40px;
+    --m-xxxl: 50px;
+
+    --b-sm: 1px solid var(--primary);
+    --b-md: 2px solid var(--primary);
+    --b-lg: 3px solid var(--primary);
+    --b-xl: 4px solid var(--primary);
+    --b-xxl: 5px solid var(--primary);
+    --b-xxxl: 6px solid var(--primary);
+
+    --container-sm: 600px;
+    --container-md: 800px;
+    --container-lg: 1000px;
+    --container: 1200px;
+    --container-xl:1560px;
+    --container-fluid: 100%;
+
+    --flex: flex;
+    --flex-row: flex-row;
+    --flex-col: flex-col;
+    --flex-row-reverse: flex-row-reverse;
+    --flex-col-reverse: flex-col-reverse;
+    --flex-wrap: flex-wrap;
+    --flex-nowrap: flex-nowrap;
+    --flex-wrap-reverse: flex-wrap-reverse;
+
+    --justify-start: flex-start;
+    --justify-end: flex-end;
+    --justify-center: center;
+    --justify-between: space-between;
+    --justify-around: space-around;
+    --justify-evenly: space-evenly;
+
+    --items-start: flex-start;
+    --items-end: flex-end;
+    --items-center: center;
+    --items-baseline: baseline;
+    --items-stretch: stretch;
+
+    --gap-sm: 5px;
+    --gap-md: 10px;
+    --gap-lg: 20px;
+    --gap-xl: 30px;
+    --gap-xxl: 40px;
+    --gap-xxxl: 50px;
+}
+
+/* Selection */
+::selection {
+    background-color: var(--background);
+    color: var(--primary);
+}
+
+::-moz-selection {
+    background-color: var(--background);
+    color: var(--primary);
+}
+
+/* Estilos generales */
+
+.glow-effect {
+    position: absolute;
+    inset: 0;;
+    /* border: 1px solid red; */
+    pointer-events: none;
+    overflow: hidden;
+
+    & img {
+        width: 100%;
+        height: 100dvh;
+    }
+
+    animation: glow-effect-animation 3s ease infinite;
+}
+
+@keyframes glow-effect-animation {
+    0%, 100% {
+        opacity: 1;
+        mix-blend-mode: color-dodge;
+    }
+
+    25% {
+        opacity: .7;
+    }
+    75% {
+        opacity: .7;
+    }
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+    color: var(--text-color);
+    
+    background-color: var(--background);
+    background-size: cover;
+    /* background-position: center; */
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-image: url('../src/assets/backllm3.webp'), 
+    linear-gradient(to right bottom, #09f0, #0005);
+}
+
+h2, h3 {
+    text-transform: uppercase;
+}
+
+h2 {
+    font-size: clamp(1.2rem, 3vw, 1.3rem);
+}
+
+h3 {
+    font-size: clamp(.8rem, 1vw, .9rem);
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    transition: all .2s ease;
+    
+    &:active {
+        scale: .9;
+    }
+
+    &:hover {
+        filter: brightness(110%);
+    }
+}
+
+svg {
+    width: 1.rem;
+    height: 1.5rem;
+    vertical-align: middle;
+}
+
+.checkbox {
+    min-width: 1rem;
+    min-height: 1rem;
+    cursor: pointer;
+    transition: scale .2s ease;
+    
+    &:active {
+        scale: .8;
+    }
+
+    &:hover {
+        scale: 1.1;
+    }
+}
+
+.hidden {
+    opacity: 0;
+    display: none;
+}
+
+.border-danger {
+    border: 1px solid var(--danger);
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+.shake { animation: shake 0.4s ease-in-out; }
+
+/* Gap */
+.gap-sm {
+    gap: var(--gap-sm);
+}
+
+.gap-md {
+    gap: var(--gap-md);
+}
+
+.gap-lg {
+    gap: var(--gap-lg);
+}
+
+.gap-xl {
+    gap: var(--gap-xl);
+}
+
+.gap-xxl {
+    gap: var(--gap-xxl);
+}
+
+.gap-xxxl {
+    gap: var(--gap-xxxl);
+}
+
+/* Background */
+.bg-none {
+    background-color: transparent;
+}
+
+.bg-primary {
+    background-color: var(--primary);
+}
+
+.bg-secondary {
+    background-color: var(--secondary);
+}
+
+.bg-background {
+    background-color: var(--background);
+}
+
+/* Border */
+.b-none {
+    border: none;
+}
+
+.b-bottom {
+    border-bottom: 1px solid var(--primary);
+}
+
+.b-top {
+    border-top: 1px solid var(--primary);
+}
+
+.b-left {
+    border-left: 1px solid var(--primary);
+}
+
+.b-right {
+    border-right: 1px solid var(--primary);
+}
+
+.b-top-left {
+    border-top-left-radius: var(--radius-md);
+}
+
+.b-top-right {
+    border-top-right-radius: var(--radius-md);
+}
+
+.b-bottom-left {
+    border-bottom-left-radius: var(--radius-md);
+}
+
+.b-bottom-right {
+    border-bottom-right-radius: var(--radius-md);
+}
+
+.b-all {
+    border-radius: var(--radius-md);
+}

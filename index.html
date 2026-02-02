@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban CI/CD</title>
+    <link rel="stylesheet" href="styles/global.css">
+</head>
+<body>
+    <div class="blobs"></div>
+    <div class="glow-effect">
+        <img src="/src/assets/glow.webp" alt="">
+    </div>
+
+    <div>
+        <!-- Header -->
+
+        <header>
+            <section class="header-section_1">
+                <div class="">
+                    <h1 class="b-bottom">
+                        <span>Kanban</span> CI/CD
+                    </h1>
+
+                    <!-- Language Selector & Settings -->
+                    <div class="cfg-container">
+                        <button class="btn-language">
+                            ES / EN
+                        </button>
+
+                        <button class="btn-settings">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <g stroke="currentColor" stroke-width="1.5">
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <path stroke-linecap="round" d="M3.661 10.64c.473.296.777.802.777 1.36s-.304 1.064-.777 1.36c-.321.203-.529.364-.676.556a2 2 0 0 0-.396 1.479c.052.394.285.798.75 1.605.467.807.7 1.21 1.015 1.453a2 2 0 0 0 1.479.396c.24-.032.483-.13.819-.308a1.617 1.617 0 0 1 1.567.008c.483.28.77.795.79 1.353.014.38.05.64.143.863a2 2 0 0 0 1.083 1.083C10.602 22 11.068 22 12 22c.932 0 1.398 0 1.765-.152a2 2 0 0 0 1.083-1.083c.092-.223.129-.483.143-.863.02-.558.307-1.074.79-1.353a1.617 1.617 0 0 1 1.567-.008c.336.178.58.276.82.308a2 2 0 0 0 1.478-.396c.315-.242.548-.646 1.014-1.453.208-.36.369-.639.489-.873m-.81-2.766a1.617 1.617 0 0 1-.777-1.36c0-.559.304-1.065.777-1.362.321-.202.528-.363.676-.555a2 2 0 0 0 .396-1.479c-.052-.394-.285-.798-.75-1.605-.467-.807-.7-1.21-1.015-1.453a2 2 0 0 0-1.479-.396c-.24.032-.483.13-.82.308a1.617 1.617 0 0 1-1.566-.008 1.617 1.617 0 0 1-.79-1.353c-.014-.38-.05-.64-.143-.863a2 2 0 0 0-1.083-1.083C13.398 2 12.932 2 12 2c-.932 0-1.398 0-1.765.152a2 2 0 0 0-1.083 1.083c-.092.223-.129.483-.143.863a1.617 1.617 0 0 1-.79 1.353 1.617 1.617 0 0 1-1.567.008c-.336-.178-.58-.276-.82-.308a2 2 0 0 0-1.478.396C4.04 5.79 3.806 6.193 3.34 7c-.208.36-.369.639-.489.873"/>
+                                </g>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <p>GitOps Kanban para Solo Developers</p>
+            </section>
+
+            <!-- Persistence Status (Local or GitOps) & Kanban Timer (2 hours) -->
+
+            <section class="header-section_2">
+                <div class="status-persistence">
+                    <span class="status-indicator"></span>
+                    offline
+                </div>
+
+                <div class="timer">
+                    <span class="timer-hint">Tiempo de Sesión</span>
+
+                    <div class="time">
+                        <button class="timer-edit-time-btn" title="Click para editar el tiempo de la sesión">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+                                <path d="M20.15 7.94 8.28 19.81c-1.06 1.07-4.23 1.56-5 .85-.77-.71-.21-3.88.85-4.95L16 3.84a2.9 2.9 0 0 1 4.1 4.1h.05ZM21 21h-9"/>
+                                </g>
+                            </svg>
+                        </button>
+    
+                        <span>120:00</span>
+                    </div>
+
+                    <button class="timer-start-btn" title="Click para iniciar el timer">
+                        <svg xmlns="http://www.w3.org/2000/svg" data-name="Layer 1" viewBox="0 0 512 512">
+                            <path d="M330.61 225.16 217 159.57c-23.74-13.71-53.41 3.42-53.41 30.84v131.18c0 27.42 29.67 44.55 53.41 30.84l113.61-65.59c23.74-13.71 23.74-47.97 0-61.68Z"/>
+                        </svg>
+                    </button>
+
+                    <button class="timer-reset-btn" title="Click para reiniciar el timer">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 0 0 4.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 0 1-15.357-2m15.357 2H15"/>
+                        </svg>
+                    </button>
+                </div>
+            </section>
+        </header>
+
+        <!-- Tasks Board & TDD/GitOps/Deploy Options -->
+
+        <main class="main-container">
+            <!-- Kanban Board & Add Task -->
+
+            <section class="task-board-container">
+                <header class="task-board-header">
+                    <h2>Tablero</h2>
+                    <button class="task-board-new-task-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 -0.5 25 25">
+                            <path fill="currentColor" d="M7.5 11.25a.75.75 0 0 0 0 1.5v-1.5Zm5 1.5a.75.75 0 0 0 0-1.5v1.5Zm0-1.5a.75.75 0 0 0 0 1.5v-1.5Zm5 1.5a.75.75 0 0 0 0-1.5v1.5ZM13.25 12a.75.75 0 0 0-1.5 0h1.5Zm-1.5 5a.75.75 0 0 0 1.5 0h-1.5Zm0-5a.75.75 0 0 0 1.5 0h-1.5Zm1.5-5a.75.75 0 0 0-1.5 0h1.5ZM7.5 12.75h5v-1.5h-5v1.5Zm5 0h5v-1.5h-5v1.5Zm0-.75h-.75V17h1.5V12h-.75Zm.75 0V7h-1.5v5h1.5Z"/>
+                        </svg>
+                        Nueva Tarea
+                    </button>
+                </header>
+
+                <main class="task-board">
+                    <div class="task-col">
+                        <h3 class="task-status">Status of Task</h3>
+                        
+                        <div class="task-container-group">
+                            <div class="task">
+                                <div class="task-drag"></div>
+
+                                <p class="task-title">Task Title</p>
+                                
+                                <div class="task-options">
+                                    <div class="task-tdd-indicators">
+                                        <div class="indicator-red"></div>
+                                        <div class="indicator-green"></div>
+                                        <div class="indicator-refactor"></div>
+                                    </div>
+
+                                    <div class="task-handler">
+                                        <span class="left">←</span>
+                                        <span>PUSH</span>
+                                        <span class="right">→</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="task">
+                                <div class="task-drag"></div>
+
+                                <p class="task-title">Task Title</p>
+                                
+                                <div class="task-options">
+                                    <div class="task-tdd-indicators">
+                                        <div class="indicator-red"></div>
+                                        <div class="indicator-green"></div>
+                                        <div class="indicator-refactor"></div>
+                                    </div>
+
+                                    <div class="task-handler">
+                                        <span class="left">←</span>
+                                        <span>PUSH</span>
+                                        <span class="right">→</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="task">
+                                <div class="task-drag"></div>
+
+                                <p class="task-title">Task Title</p>
+                                
+                                <div class="task-options">
+                                    <div class="task-tdd-indicators">
+                                        <div class="indicator-red"></div>
+                                        <div class="indicator-green"></div>
+                                        <div class="indicator-refactor"></div>
+                                    </div>
+
+                                    <div class="task-handler">
+                                        <span class="left">←</span>
+                                        <span>PUSH</span>
+                                        <span class="right">→</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="task-col">
+                        <h3 class="task-status task-status-process">Status of Task</h3>
+                        
+                        <div class="task-container-group task-container-group-process">
+                            <div class="task">
+                                <div class="task-drag"></div>
+
+                                <p class="task-title">Task Title</p>
+                                
+                                <div class="task-options">
+                                    <div class="task-tdd-indicators">
+                                        <div class="indicator-red"></div>
+                                        <div class="indicator-green"></div>
+                                        <div class="indicator-refactor"></div>
+                                    </div>
+
+                                    <div class="task-handler">
+                                        <span class="left">←</span>
+                                        <span>PUSH</span>
+                                        <span class="right">→</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="task-col">
+                        <h3 class="task-status task-status-finished">Status of Task</h3>
+                        
+                        <div class="task-container-group task-container-group-finished">
+                            <div class="task">
+                                <div class="task-drag"></div>
+                                
+                                <p class="task-title">Task Title</p>
+                                
+                                <div class="task-options">
+                                    <div class="task-tdd-indicators">
+                                        <div class="indicator-red"></div>
+                                        <div class="indicator-green"></div>
+                                        <div class="indicator-refactor"></div>
+                                    </div>
+
+                                    <div class="task-handler">
+                                        <span class="left">←</span>
+                                        <span>PUSH</span>
+                                        <span class="right">→</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </section>
+
+            <!-- TDD Assistant & GitOps Pipeline (Commits and push to Deploy) -->
+
+            <aside class="ci-cd-panel-container">
+                <!-- TDD Assistant -->
+                <header class="tddd-container">
+                    <div class="tdd-header">
+                        <h3 class="tdd-title">TDD Assistant</h3>
+                        <span class="tdd-chip">Audit Mode</span>
+                        <p class="tdd-task-title">Auditando flujo: [Task]</p>
+                    </div>
+
+                    <div class="tdd-file-path">
+                        <span>Target File</span>
+                        <code class="tdd-path">src/auth/auth.js</code>
+                    </div>
+
+                    <!-- Options of TDD´s -->
+                    <section>
+                        <div>
+                            <input class="checkbox" type="checkbox" name="" id="">
+                            <div class="">
+                                <span>Red</span>
+                                <span>Test escrito y fallando en local.</span>
+                            </div>
+                        </div>
+                    </section>
+                </header>
+
+                <!-- GitOps Pipeline -->
+                <main class="gitops-container">
+                    <h3>GitOps Pipeline</h3>
+
+                    <section>
+                        <div class="">
+                            <div class="status-git-connection">
+                                <span class="status-indicator"></span>
+                                
+                                <span>Git control</span>
+                            </div>
+
+                            <input type="text" placeholder="GitOps Sync: Actualización de estado">
+
+                            <button type="submit">
+                                Icono
+                                Git Push
+                            </button>
+                        </div>
+
+                        <div class="">
+                            <div class="">
+                                <span>Hosting Status</span>
+                                <span>IDLE</span>
+                            </div>
+
+                            <div class="">Progress Bar</div>
+
+                            <button type="submit">Icono Trigger Deploy</button>
+                        </div>
+                    </section>
+                </main>
+            </aside>
+        </main>
+
+        <!-- Modals -->
+
+        <!-- Edit Timer Modal -->
+
+        <!-- Settings Modal -->
+
+        <!-- Task Modal -->
+    </div>
+</body>
+
+<script type="module" src="/src/scripts/core.js"></script>
+</html>
