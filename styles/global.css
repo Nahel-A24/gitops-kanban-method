@@ -1,5 +1,7 @@
 @import "content.module.css";
 @import "kanban.module.css";
+@import "tdd.module.css";
+@import "elements.decoration.css";
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
 :root {
@@ -18,6 +20,10 @@
     --dark-green: #064e3b0d;
     --dark-blue: #1e3a8a0d;
     --dark-grey: #0f172a33;
+    --danger-opacity: #ef444450;
+    --green-opacity: #09A88150;
+    --blue-opacity: #2782F650;
+    --grey-opacity:  #1e293b50;
 
     --bg-process-task: #3b82f614;
     --b-process-task: var(--primary);
@@ -135,35 +141,6 @@
 
 /* Estilos generales */
 
-.glow-effect {
-    position: absolute;
-    inset: 0;;
-    /* border: 1px solid red; */
-    pointer-events: none;
-    overflow: hidden;
-
-    & img {
-        width: 100%;
-        height: 100dvh;
-    }
-
-    animation: glow-effect-animation 3s ease infinite;
-}
-
-@keyframes glow-effect-animation {
-    0%, 100% {
-        opacity: 1;
-        mix-blend-mode: color-dodge;
-    }
-
-    25% {
-        opacity: .7;
-    }
-    75% {
-        opacity: .7;
-    }
-}
-
 body {
     font-family: 'Plus Jakarta Sans', Arial, sans-serif;
     color: var(--text-color);
@@ -232,13 +209,6 @@ svg {
 .border-danger {
     border: 1px solid var(--danger);
 }
-
-@keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-5px); }
-    75% { transform: translateX(5px); }
-}
-.shake { animation: shake 0.4s ease-in-out; }
 
 /* Gap */
 .gap-sm {

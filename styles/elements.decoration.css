@@ -1,0 +1,102 @@
+.glow-effect {
+    position: absolute;
+    inset: 0;;
+    /* border: 1px solid red; */
+    pointer-events: none;
+    overflow: hidden;
+
+    & img {
+        width: 100%;
+        height: 100dvh;
+        mask-image: linear-gradient(#0001, transparent);
+    }
+
+    animation: glow-effect-animation 5s ease infinite;
+}
+
+@keyframes glow-effect-animation {
+    0%, 100% {
+        opacity: .5;
+        mix-blend-mode: color-dodge;
+    }
+
+    25% {
+        opacity: .3;
+    }
+    75% {
+        opacity: .3;
+    }
+}
+
+/* Blobs decoration */
+.blobs {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* Evita scroll innecesario */
+    pointer-events: none;
+    z-index: -1; /* Asegúrate de que esté al fondo */
+    
+    &::after {
+        content: '';
+        position: absolute;
+        top: 10%;
+        left: 20%;
+        width: 300px;
+        height: 300px;
+        
+        /* EL TRUCO: Filter en lugar de backdrop-filter */
+        background-color: var(--primary, #3b82f6); 
+        filter: blur(80px); /* Desenfoque alto para el efecto aura */
+        opacity: 0.2;
+        border-radius: 50%;
+        
+        /* Animación */
+        animation: moveToRightDown 20s infinite alternate linear;
+    }
+    
+    &::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        right: 20%;
+        width: 150px;
+        height: 200px;
+        
+        /* EL TRUCO: Filter en lugar de backdrop-filter */
+        background-color: var(--text-color, #3b82f6); 
+        filter: blur(80px); /* Desenfoque alto para el efecto aura */
+        opacity: 0.2;
+        border-radius: 50%;
+        
+        /* Animación */
+        animation: moveToLefttDown 20s infinite alternate linear;
+    }
+}
+
+@keyframes moveToRightDown {
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+    to {
+        transform: translate(50vw, 30vh) scale(1.2);
+    }
+}
+
+@keyframes moveToLefttDown {
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+    to {
+        transform: translate(-50vw, 40vh) scale(1.2);
+    }
+}
+
+.shake { animation: shake 0.4s ease-in-out; }
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}

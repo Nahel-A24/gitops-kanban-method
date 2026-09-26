@@ -1,0 +1,212 @@
+/* TDDD & GitOps */
+.ci-cd-panel-container {
+    grid-column: span 1 / span -1;
+    /* border: var(--b-sm); */
+}
+
+.tddd-container, .gitops-container {
+    gap: var(--gap-sm);
+    padding: var(--p-md) var(--p-lg);
+    border-radius: var(--radius-md);
+}
+
+.tddd-container {
+    background-color: var(--dark-grey);
+    backdrop-filter: blur(1rem);
+    border: 1px solid var(--green-opacity);
+    margin-bottom: var(--m-lg);
+
+    & .tdd-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+
+        & .tdd-title {
+            color: var(--green);
+        }
+
+        & .tdd-chip {
+            font-size: var(--fs-xs);
+            color: var(--green);
+            background-color: var(--accent);
+            padding: var(--p-sm) var(--p-md);
+            border-radius: var(--radius-lg);
+            text-transform: uppercase;
+        }
+
+        & .tdd-task-title {
+            flex: 1 0 100%;
+            font-size: var(--fs-sm);
+            color: var(--secondary);
+        }
+    }
+
+    & .tdd-file-path {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap-md);
+        padding: var(--p-md);
+        background-color: var(--background);
+        border: 1px solid var(--grey);
+        border-radius: var(--radius-sm);
+
+        & span {
+            font-size: var(--fs-sm);
+            color: var(--secondary);
+        }
+
+        & .tdd-path {
+            color: var(--tertiary);
+            text-shadow: 1px 1px 10px var(--tertiary);
+        }
+    }
+
+    .tests-group {
+        width: 100%;
+        
+        & .test {
+            display: flex;
+            gap: var(--gap-md);
+            margin: var(--m-md) 0;
+            padding: var(--p-md);
+            border-radius: var(--radius-sm);
+            background-color: var(--accent-secondary);
+    
+            & .test-body {
+                display: flex;
+                flex-direction: column;
+                gap: var(--gap-sm);
+    
+                & .test-title {
+                    font-size: var(--fs-sm);
+                    font-weight: var(--fw-bold);
+                }
+    
+                & .test-title.red {
+                    color: var(--danger);
+                }
+    
+                & .test-title.green {
+                    color: var(--green);
+                }
+    
+                & .test-title.refactor {
+                    color: var(--blue);
+                }
+    
+                & .test-desc {
+                    font-size: var(--fs-sm);
+                    color: var(--secondary);
+                }
+            }
+        }
+    }
+}
+
+.gitops-container {
+    background-color: var(--dark-blue);
+    backdrop-filter: blur(1rem);
+    border: 1px solid var(--blue-opacity);
+
+    & .gitops-title {
+        color: var(--blue);
+    }
+
+    & .gitops-content {
+        background-color: var(--background);
+        padding: var(--p-lg);
+        border-radius: var(--radius-md);
+        border: 1px solid var(--grey);
+
+        & .gitops-commit-container {
+            display: flex;
+            flex-direction: column;
+            gap: var(--gap-lg);
+            margin: var(--m-md) 0;
+
+            & .status-git-connection {
+                display: flex;
+                align-items: center;
+                gap: var(--gap-md);
+                text-transform: uppercase;
+                font-size: var(--fs-sm);
+                font-weight: var(--fw-bold);
+                color: var(--secondary);
+    
+                & .status-indicator {
+                    width: .5rem;
+                    height: .5rem;
+                    background-color: var(--secondary);
+                    border-radius: var(--radius-full);
+                }
+            }
+    
+            & .gitops-commit-input {
+                background-color: transparent;
+                border: none;
+                color: var(--text-color);
+                outline: none;
+                padding: var(--p-md);
+                border-bottom: 1px solid var(--grey);
+            }
+
+            & .gitops-push-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: var(--gap-md);
+                color: var(--primary);
+                background-color: var(--accent-secondary);
+                font-size: var(--fs-sm);
+                font-weight: var(--fw-bold);
+                border-radius: var(--radius-md);
+                padding: var(--p-sm) 0;
+            }
+        }
+
+    }
+
+    & .deploy-content {
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap-lg);
+        margin: var(--m-lg) 0 0 0;
+
+        & .deploy-status {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-transform: uppercase;
+            font-size: var(--fs-xs);
+            font-weight: var(--fw-bold);
+            color: var(--secondary);
+
+            & .status {
+                font-weight: normal;
+                color: var(--text-color);
+            }
+        }
+
+        & .deploy-progress {
+            height: 4px;
+            width: 100%;
+            border-radius: var(--radius-md);
+            background-color: var(--text-color-secondary);
+        }
+
+        & .deploy-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--gap-md);
+            color: var(--text-color);
+            background-color: var(--primary);
+            font-size: var(--fs-sm);
+            font-weight: var(--fw-bold);
+            border-radius: var(--radius-md);
+            padding: var(--p-sm) 0;
+        }
+    }
+}

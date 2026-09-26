@@ -18,7 +18,7 @@
         <header>
             <section class="header-section_1">
                 <div class="">
-                    <h1 class="b-bottom">
+                    <h1 class="app-title">
                         <span>Kanban</span> CI/CD
                     </h1>
 
@@ -213,6 +213,32 @@
                         </div>
                     </div>
                 </main>
+
+                <footer class="git-history-container">
+                    <header>
+                        <div class="">
+                            <div class="status-git-connection">
+                                <span>Git Repository History</span>
+                                <span class="status-indicator"></span>
+                            </div>
+                            
+                            <button class="sync-history-btn">
+                                Icono
+                                Sync History
+                            </button>
+                        </div>
+                    </header>
+
+                    <div class="local-preview-ad">
+                        <span>Viewing Local Preview</span>
+                    </div>
+
+                    <main class="commits-group">
+                        <div class="commit-container">
+
+                        </div>
+                    </main>
+                </footer>
             </section>
 
             <!-- TDD Assistant & GitOps Pipeline (Commits and push to Deploy) -->
@@ -232,12 +258,26 @@
                     </div>
 
                     <!-- Options of TDD´s -->
-                    <section>
-                        <div>
+                    <section class="tests-group">
+                        <div class="test">
                             <input class="checkbox" type="checkbox" name="" id="">
-                            <div class="">
-                                <span>Red</span>
-                                <span>Test escrito y fallando en local.</span>
+                            <div class="test-body">
+                                <span class="test-title red">Red</span>
+                                <span class="test-desc">Test escrito y fallando en local.</span>
+                            </div>
+                        </div>
+                        <div class="test">
+                            <input class="checkbox" type="checkbox" name="" id="">
+                            <div class="test-body">
+                                <span class="test-title green">Green</span>
+                                <span class="test-desc">Test pasando con código mínimo.</span>
+                            </div>
+                        </div>
+                        <div class="test">
+                            <input class="checkbox" type="checkbox" name="" id="">
+                            <div class="test-body">
+                                <span class="test-title refactor">Refactor</span>
+                                <span class="test-desc">Código optimizado y limpio.</span>
                             </div>
                         </div>
                     </section>
@@ -245,33 +285,42 @@
 
                 <!-- GitOps Pipeline -->
                 <main class="gitops-container">
-                    <h3>GitOps Pipeline</h3>
+                    <h3 class="gitops-title">GitOps Pipeline</h3>
 
-                    <section>
-                        <div class="">
+                    <section class="gitops-content">
+                        <div class="gitops-commit-container">
                             <div class="status-git-connection">
                                 <span class="status-indicator"></span>
                                 
                                 <span>Git control</span>
                             </div>
 
-                            <input type="text" placeholder="GitOps Sync: Actualización de estado">
+                            <input class="gitops-commit-input" type="text" placeholder="GitOps Sync: Mensaje de commit...">
 
-                            <button type="submit">
-                                Icono
+                            <button class="gitops-push-btn" type="submit" title="Click para sincronizar nuevos cambios con GitHub">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <path fill="currentColor" fill-rule="evenodd" d="M8 10a4 4 0 1 1 8 0v1h1a3.5 3.5 0 1 1 0 7h-1a1 1 0 1 0 0 2h1a5.5 5.5 0 0 0 .93-10.922 6.001 6.001 0 0 0-11.86 0A5.502 5.502 0 0 0 7 20h1a1 1 0 1 0 0-2H7a3.5 3.5 0 1 1 0-7h1v-1Zm7.707 3.293-3-3a1 1 0 0 0-1.414 0l-3 3a1 1 0 1 0 1.414 1.414L11 13.414V19a1 1 0 1 0 2 0v-5.586l1.293 1.293a1 1 0 0 0 1.414-1.414Z" clip-rule="evenodd"/>
+                                </svg>
+                                
                                 Git Push
                             </button>
                         </div>
 
-                        <div class="">
-                            <div class="">
+                        <div class="deploy-content">
+                            <div class="deploy-status">
                                 <span>Hosting Status</span>
-                                <span>IDLE</span>
+                                <span class="status">IDLE</span>
                             </div>
 
-                            <div class="">Progress Bar</div>
+                            <div class="deploy-progress"></div>
 
-                            <button type="submit">Icono Trigger Deploy</button>
+                            <button class="deploy-btn" type="submit">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <path fill="currentColor" fill-rule="evenodd" d="M12.261 1.035A1 1 0 0 1 13 2v7h6a1 1 0 0 1 .864 1.504l-7 12A1 1 0 0 1 11 22v-7H5a1 1 0 0 1-.864-1.504l7-12a1 1 0 0 1 1.125-.461ZM6.741 13H12a1 1 0 0 1 1 1v4.301L17.259 11H12a1 1 0 0 1-1-1V5.699L6.741 13Z" clip-rule="evenodd"/>
+                                </svg>
+                            
+                                Trigger Deploy
+                            </button>
                         </div>
                     </section>
                 </main>
